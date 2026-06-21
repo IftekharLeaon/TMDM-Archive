@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — NoteShelf</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <!-- ===================== LOGIN ===================== -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="brand"><span class="brand-mark">NS</span>NoteShelf</div>
+      <p class="sub">Admin sign in</p>
+      <div class="login-error" id="loginError">Incorrect email or password.</div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn" style="width:100%;" id="loginBtn">Sign in</button>
+      </form>
+      <p style="margin-top:18px;"><a href="index.html" class="mono" style="font-size:0.82rem; color:var(--ink-soft);">← back to site</a></p>
+    </div>
+  </div>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <div id="dashboard" style="display:none;">
+    <header class="admin-header">
+      <div class="wrap">
+        <a href="index.html" class="brand" style="font-size:1.1rem;"><span class="brand-mark">NS</span>NoteShelf</a>
+        <div class="who">
+          <span id="whoEmail"></span>
+          <button class="btn secondary" id="logoutBtn" style="padding:7px 14px;">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-body">
+      <nav class="admin-nav">
+        <button class="nav-btn active" data-panel="upload">⬆ Upload</button>
+        <button class="nav-btn" data-panel="materials">📄 Materials</button>
+        <button class="nav-btn" data-panel="subjects">📁 Subjects</button>
+        <button class="nav-btn" data-panel="semesters">🗂 Semesters</button>
+      </nav>
+
+      <main class="admin-main">
+
+        <!-- ---------- Upload panel ---------- -->
+        <section class="admin-panel active" id="panel-upload">
+          <div class="panel-head">
+            <div>
+              <h2>Upload material</h2>
+              <p>Add a file to a semester and subject. Students see it right away.</p>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <form id="uploadForm">
+              <div class="field">
+                <label for="upSemester">Semester</label>
+                <select id="upSemester" required></select>
+              </div>
+              <div class="field">
+                <label for="upSubject">Subject</label>
+                <select id="upSubject" required></select>
+              </div>
+              <div class="field">
+                <label for="upTitle">Title</label>
+                <input type="text" id="upTitle" placeholder="e.g. Unit 3 — Binary Trees" required>
+              </div>
+              <div class="field">
+                <label for="upDesc">Description (optional)</label>
+                <textarea id="upDesc" placeholder="Short note about what this covers"></textarea>
+              </div>
+              <div class="field">
+                <label for="upTags">Tags (comma separated, optional)</label>
+                <input type="text" id="upTags" placeholder="e.g. midterm, chapter 3, important">
+              </div>
+              <div class="field">
+                <label>File</label>
+                <div class="dropzone" id="dropzone">
+                  <div class="glyph">📄</div>
+                  <p id="dropzoneText">Click to choose a file, or drag it here</p>
+                  <p class="file-name" id="fileNameLabel"></p>
+                  <input type="file" id="fileInput" style="display:none;">
+                </div>
+                <div class="progress-track" id="progressTrack">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+              </div>
+              <button type="submit" class="btn" id="uploadBtn" style="margin-top:8px;">Upload material</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ---------- Materials panel ---------- -->
+        <section class="admin-panel" id="panel-materials">
+          <div class="panel-head">
+            <div>
+              <h2>All materials</h2>
+              <p>Edit details or remove a file.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Title</th><th>Subject</th><th>Semester</th><th>Size</th><th>Added</th><th></th></tr>
+              </thead>
+              <tbody id="materialsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ---------- Subjects panel ---------- -->
+        <section class="admin-panel" id="panel-subjects">
+          <div class="panel-head">
+            <div>
+              <h2>Subjects</h2>
+              <p>Group materials within a semester.</p>
+            </div>
+          </div>
+
+          <div class="form-card" style="margin-bottom:24px;">
+            <form id="subjectForm">
+              <div class="field">
+                <label for="subSemester">Semester</label>
+                <select id="subSemester" required></select>
+              </div>
+              <div class="field">
+                <label for="subCode">Code (short, e.g. CS201)</label>
+                <input type="text" id="subCode" placeholder="CS201">
+              </div>
+              <div class="field">
+                <label for="subName">Subject name</label>
+                <input type="text" id="subName" placeholder="Data Structures" required>
+              </div>
+              <button type="submit" class="btn">Add subject</button>
+            </form>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Code</th><th>Subject</th><th>Semester</th><th>Files</th><th></th></tr></thead>
+              <tbody id="subjectsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ---------- Semesters panel ---------- -->
+        <section class="admin-panel" id="panel-semesters">
+          <div class="panel-head">
+            <div>
+              <h2>Semesters</h2>
+              <p>The top-level drawers students browse by.</p>
+            </div>
+          </div>
+
+          <div class="form-card" style="margin-bottom:24px;">
+            <form id="semesterForm">
+              <div class="field">
+                <label for="semName">Semester name</label>
+                <input type="text" id="semName" placeholder="e.g. Semester 3" required>
+              </div>
+              <div class="field">
+                <label for="semOrder">Display order (lower shows first)</label>
+                <input type="number" id="semOrder" placeholder="1" value="1">
+              </div>
+              <button type="submit" class="btn">Add semester</button>
+            </form>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Order</th><th>Subjects</th><th></th></tr></thead>
+              <tbody id="semestersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+</div>
+
+<!-- Generic edit modal (reused for materials / subjects / semesters) -->
+<div class="modal-overlay" id="editOverlay" style="display:none;">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:480px;">
+    <div class="modal-head">
+      <h2 id="editModalTitle">Edit</h2>
+      <button class="modal-close" id="editClose" aria-label="Close">✕</button>
+    </div>
+    <div style="padding:20px 24px;">
+      <form id="editForm">
+        <div id="editFields"></div>
+        <div style="display:flex; gap:10px; margin-top:6px;">
+          <button type="submit" class="btn">Save changes</button>
+          <button type="button" class="btn secondary" id="editCancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

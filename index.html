@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoteShelf — Find your study materials</title>
+<meta name="description" content="Browse and download class notes, slides, and study materials by semester and subject.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">NS</span>
+      NoteShelf
+    </a>
+    <span class="header-tag mono">a place for every handout</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-eyebrow">study material catalog</span>
+      <h1>Find your notes, fast.</h1>
+      <p>Browse materials the way your courses are organized — pick a semester, open a subject, grab the file. No accounts, no clutter.</p>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="Search a subject, topic, or file…" autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="drawer-rail">
+    <div class="wrap">
+      <div class="drawer-rail-label mono">Semesters</div>
+      <div class="drawer-tabs" id="drawerTabs"></div>
+
+      <div class="drawer-body">
+        <h2 id="sectionLabel" style="font-size:1.2rem; margin-bottom:16px;">Subjects</h2>
+        <div class="card-grid" id="cardGrid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NoteShelf — Connecting students through notes</span>
+    <a href="admin.html">Admin login →</a>
+  </div>
+</footer>
+
+<!-- Modal: subject files -->
+<div class="modal-overlay" id="modalOverlay" style="display:none;">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <div class="code mono" id="modalCode">GEN</div>
+        <h2 id="modalTitle">Subject</h2>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="slip-list" id="slipList"></div>
+  </div>
+</div>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+/* ============================================================
+   Admin panel — extends style.css. Same tokens, utilitarian layout.
+   ============================================================ */
+
+.admin-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Login screen ---------- */
+
+.login-screen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-card .brand { margin-bottom: 6px; }
+.login-card p.sub { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 24px; }
+.login-error {
+  display: none;
+  background: var(--stamp-tint);
+  color: var(--stamp);
+  border: 1px solid var(--stamp);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  margin-bottom: 16px;
+}
+.login-error.show { display: block; }
+
+/* ---------- Dashboard layout ---------- */
+
+.admin-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.admin-header .wrap {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.admin-header .who {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-body {
+  flex: 1;
+  display: flex;
+}
+
+.admin-nav {
+  width: 200px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--line);
+  padding: 24px 14px;
+}
+
+.admin-nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+.admin-nav button:hover { background: var(--teal-tint); color: var(--ink); }
+.admin-nav button.active { background: var(--teal); color: var(--paper); font-weight: 600; }
+
+.admin-main {
+  flex: 1;
+  padding: 32px;
+  min-width: 0;
+}
+
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.panel-head h2 { font-size: 1.5rem; }
+.panel-head p { color: var(--ink-soft); font-size: 0.88rem; margin: 4px 0 0; }
+
+/* ---------- Upload dropzone ---------- */
+
+.dropzone {
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 36px 20px;
+  text-align: center;
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.dropzone.drag-over { border-color: var(--teal); background: var(--teal-tint); }
+.dropzone .glyph { font-size: 1.8rem; margin-bottom: 8px; }
+.dropzone p { margin: 4px 0; color: var(--ink-soft); font-size: 0.88rem; }
+.dropzone .file-name { font-family: var(--font-mono); font-weight: 600; color: var(--ink); }
+
+.form-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 560px;
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--paper-dim);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 14px;
+  display: none;
+}
+.progress-track.show { display: block; }
+.progress-fill {
+  height: 100%;
+  background: var(--teal);
+  width: 0%;
+  transition: width 0.15s ease;
+}
+
+/* ---------- Tables ---------- */
+
+.table-wrap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-dim);
+}
+tbody td { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--teal-tint); }
+
+.row-actions { display: flex; gap: 8px; }
+.icon-btn {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+.icon-btn.del:hover { border-color: var(--stamp); color: var(--stamp); }
+
+.pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .admin-body { flex-direction: column; }
+  .admin-nav {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 12px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .admin-nav button { width: auto; white-space: nowrap; }
+  .admin-main { padding: 20px; }
+  .table-wrap { overflow-x: auto; }
+  table { min-width: 640px; }
+}
